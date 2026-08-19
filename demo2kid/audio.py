@@ -15,6 +15,7 @@ from pydub import AudioSegment
 
 from . import assets as assetlib
 from . import sfx
+from . import templates
 from . import voice
 from .timeline import COUNTDOWN_TOTAL, QUESTION_DURATION, T_COUNTDOWN_START, T_REVEAL
 
@@ -23,22 +24,23 @@ MUSIC_DUCK_EXTRA_DB = -6   # hạ thêm khi đang có giọng đọc, để nh�
 DUCK_FADE_MS = 90          # vuốt mượt lúc nhạc hạ xuống / trở lại, tránh nghe hụt tiếng
 
 
-def _speech_pair(question: dict) -> tuple[AudioSegment, AudioSegment]:
-    """(giọng đọc câu hỏi, giọng đọc câu trả lời) — dùng chung cho nghe lẻ và cả video."""
-    return voice.speak_question(question["text"]), voice.speak_answer(question["text"], question["answer"])
-
-
 def foreground_track(
-    question: dict, duration_s: float = QUESTION_DURATION,
+    tpl, question: dict, duration_s: float = QUESTION_DURATION,
 ) -> tuple[AudioSegment, list[tuple[int, int]]]:
     """Giọng đọc + tick đếm ngược + chuông cho một câu — KHÔNG kèm nhạc nền.
+
+    ``tpl`` là module template (từ ``demo2kid.templates.get``) — mỗi template
+    tự quyết định câu chữ đọc lúc hỏi / lúc lộ đáp án qua ``question_prompt``
+    và ``answer_sentence``, vì không phải template nào cũng có dạng "câu có
+    chỗ trống" như fill_blank.
 
     Trả kèm danh sách (bắt_đầu_ms, kết_thúc_ms) đang có giọng nói, để lớp
     nhạc nền biết chỗ nào cần lùi âm lượng xuống thêm.
     """
     total_ms = int(duration_s * 1000)
     track = AudioSegment.silent(duration=total_ms, frame_rate=sfx.SR)
-    q_audio, a_audio = _speech_pair(question)
+    q_audio = voice.speak(tpl.question_prompt(question))
+    a_audio = voice.speak(tpl.answer_sentence(question))
 
     q_start = 150
     track = track.overlay(q_audio, position=q_start)
@@ -106,14 +108,16 @@ def load_deck_music(deck_path, duration_ms: int, seed: int = 0) -> AudioSegment:
 
 
 def question_audio(
-    deck_path, question: dict, deck_seed: int = 0, duration_s: float = QUESTION_DURATION,
+    deck_path, question: dict, template: str = "fill_blank",
+    deck_seed: int = 0, duration_s: float = QUESTION_DURATION,
 ) -> AudioSegment:
     """Âm thanh MỘT câu để nghe thử lẻ — nhạc nền lặp riêng cho đủ 7.5s này.
 
     Dùng ``deck_audio`` khi ghép cả video: nhạc ở đó liên tục thật, không lặp
     theo từng câu như hàm này.
     """
-    fg, windows = foreground_track(question, duration_s)
+    tpl = templates.get(template)
+    fg, windows = foreground_track(tpl, question, duration_s)
     bg = load_deck_music(deck_path, len(fg), seed=deck_seed) + MUSIC_BASE_DB
     bg = _duck(bg, windows, MUSIC_DUCK_EXTRA_DB)
     return bg.overlay(fg)
@@ -123,6 +127,7 @@ def deck_audio(deck_path, deck: dict) -> AudioSegment:
     """Âm thanh cho CẢ bộ đề nối liền nhau — một nền nhạc DUY NHẤT chạy xuyên
     suốt toàn bộ, giọng đọc + hiệu ứng của từng câu chỉ là lớp phủ lên trên.
     """
+    tpl = templates.get(deck.get("template", "fill_blank"))
     questions = deck["questions"]
     per_q_ms = int(QUESTION_DURATION * 1000)
     total_ms = per_q_ms * len(questions)
@@ -134,7 +139,7 @@ def deck_audio(deck_path, deck: dict) -> AudioSegment:
     mix = AudioSegment.silent(duration=total_ms, frame_rate=sfx.SR)
     windows: list[tuple[int, int]] = []
     for i, q in enumerate(questions):
-        fg, q_windows = foreground_track(q, QUESTION_DURATION)
+        fg, q_windows = foreground_track(tpl, q, QUESTION_DURATION)
         offset = i * per_q_ms
         mix = mix.overlay(fg, position=offset)
         windows.extend((s + offset, e + offset) for s, e in q_windows)

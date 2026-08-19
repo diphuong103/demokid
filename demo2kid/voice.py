@@ -33,13 +33,3 @@ def speak(text: str, voice: str = VOICE, rate: str = RATE) -> AudioSegment:
         if result.returncode != 0 or not path.exists():
             raise RuntimeError(f"edge-tts loi ({voice!r}): {result.stderr.strip()}")
     return AudioSegment.from_file(path)
-
-
-def speak_question(text: str) -> AudioSegment:
-    """Đọc câu hỏi — chỗ trống ``___`` thay bằng một khoảng nghỉ ngắn tự nhiên."""
-    return speak(text.replace("___", "..."))
-
-
-def speak_answer(text: str, answer: str) -> AudioSegment:
-    """Đọc nguyên câu đã điền đáp án đúng vào chỗ trống."""
-    return speak(text.replace("___", answer))
