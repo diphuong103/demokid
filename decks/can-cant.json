@@ -1,0 +1,54 @@
+{
+  "title": "Can or Can't?",
+  "template": "fill_blank",
+  "questions": [
+    {
+      "text": "A rabbit ___ fly.",
+      "options": ["can", "can't"],
+      "answer": "can't",
+      "emoji": "🐰",
+      "scene": "sky",
+      "props": ["☁️", "⭐", "🌈", "💛"]
+    },
+    {
+      "text": "A fish ___ swim.",
+      "options": ["can", "can't"],
+      "answer": "can",
+      "emoji": "🐟",
+      "scene": "water",
+      "props": ["🫧", "🐚", "⭐", "💙"]
+    },
+    {
+      "text": "A bird ___ swim.",
+      "options": ["can", "can't"],
+      "answer": "can't",
+      "emoji": "🐤",
+      "scene": "water",
+      "props": ["💦", "☁️", "⭐", "💗"]
+    },
+    {
+      "text": "A rabbit ___ jump.",
+      "options": ["can", "can't"],
+      "answer": "can",
+      "emoji": "🐇",
+      "scene": "grass",
+      "props": ["🌸", "🦋", "⭐", "💚"]
+    },
+    {
+      "text": "A bird ___ fly.",
+      "options": ["can", "can't"],
+      "answer": "can",
+      "emoji": "🐦",
+      "scene": "sky",
+      "props": ["☁️", "☀️", "⭐", "💙"]
+    },
+    {
+      "text": "A fish ___ walk.",
+      "options": ["can", "can't"],
+      "answer": "can't",
+      "emoji": "🐠",
+      "scene": "sand",
+      "props": ["🌵", "🪨", "⭐", "🧡"]
+    }
+  ]
+}

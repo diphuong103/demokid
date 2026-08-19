@@ -1,0 +1,14 @@
+# San pham dung ra - tai tao lai duoc bang preview.py / video.py, khong can luu
+out/
+
+# Anh/nhac nguoi dung tu thi vao tung bo de - moi may/moi nguoi khac nhau
+# (van giu README.md va cau truc thu muc trong git, chi bo qua file media that)
+assets/decks/*/cau-*/*.png
+assets/decks/*/cau-*/*.jpg
+assets/decks/*/cau-*/*.jpeg
+assets/decks/*/cau-*/*.webp
+assets/decks/*/nhac_nen.*
+
+__pycache__/
+*.pyc
+.venv/
