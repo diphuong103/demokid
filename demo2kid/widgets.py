@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 import random
+from dataclasses import dataclass
 
 from PIL import Image, ImageDraw
 
@@ -17,7 +18,46 @@ from . import draw as dw
 from . import scenery
 from . import theme
 from .theme import C
-from .timeline import QUESTION_DURATION
+from .timeline import COUNTDOWN_TOTAL, QUESTION_DURATION, T_OPTIONS, T_REVEAL
+
+
+def _q_seed_text(q: dict) -> str:
+    """Chuỗi định danh câu hỏi để làm seed ngẫu nhiên — không phải template nào
+    cũng có trường ``text`` (vd image_prompt chỉ có prompt + options + answer),
+    nên thử vài khoá phổ biến rồi mới đành ghép các lựa chọn lại.
+    """
+    return (
+        q.get("text") or q.get("prompt")
+        or "".join(q.get("options", [])) + str(q.get("answer", ""))
+    )
+
+
+@dataclass
+class State:
+    """Trạng thái hiển thị của một khung hình — giống nhau cho MỌI template,
+    vì mọi template đều theo cùng một nhịp thời gian (xem demo2kid/timeline.py).
+    """
+
+    show_art: float = 1.0       # 0..1 tỉ lệ hiện ra của hình + câu hỏi
+    show_options: float = 0.0   # 0..1 tỉ lệ hiện ra của các lựa chọn
+    countdown: float | None = None  # giây còn lại, None = không hiện đồng hồ
+    countdown_total: float = 3.0
+    reveal: float = 0.0         # 0..1 tiến trình lộ đáp án
+    t: float = 0.0               # giây tính từ đầu câu — dùng cho hiệu ứng "sống" (thở, lia máy)
+
+
+def state_at(t: float) -> State:
+    """Trạng thái tại giây ``t`` tính từ đầu MỘT câu hỏi (0..QUESTION_DURATION).
+
+    Dùng khi dựng video thật (nhiều khung hình liên tục) — ``preview.py`` chỉ
+    cần 4 mốc tĩnh nên tự dựng ``State`` tay, không cần hàm này.
+    """
+    show_art = min(1.0, max(0.0, t / 0.35))
+    show_options = min(1.0, max(0.0, (t - T_OPTIONS) / 0.4))
+    remaining = max(0.0, T_REVEAL - t)
+    reveal = min(1.0, max(0.0, (t - T_REVEAL) / 0.5))
+    return State(show_art=show_art, show_options=show_options,
+                countdown=remaining, countdown_total=COUNTDOWN_TOTAL, reveal=reveal, t=t)
 
 # ---------------------------------------------------------------- easing
 def ease_out(t: float) -> float:
@@ -136,14 +176,20 @@ def option_button(base: Image.Image, box, label: str, colours, state: str, scale
         check_mark(base, badge, 29, (255, 255, 255))
 
 
-def sparkle_burst(base: Image.Image, center: tuple[float, float], reveal: float, seed: int) -> None:
-    """Vài ngôi sao bung ra quanh đáp án đúng, đúng nhịp 0.5s lúc lộ ra rồi tự tan."""
+def sparkle_burst(base: Image.Image, center: tuple[float, float], reveal: float, seed: int,
+                  max_dist: float = 78) -> None:
+    """Vài ngôi sao bung ra quanh đáp án đúng, đúng nhịp 0.5s lúc lộ ra rồi tự tan.
+
+    ``max_dist`` giới hạn bán kính bung — lưới nhiều ô sát nhau (image_prompt)
+    cần giá trị nhỏ hơn hàng 2 nút giãn cách (fill_blank) để không tràn
+    sang ô kế bên.
+    """
     amt = math.sin(min(1.0, max(0.0, reveal)) * math.pi)  # 0 -> 1 -> 0, đỉnh giữa quãng bung
     if amt <= 0.03:
         return
     rng = random.Random(seed)
     cx, cy = center
-    dist = 78 * ease_out(min(1.0, reveal * 1.6))
+    dist = max_dist * ease_out(min(1.0, reveal * 1.6))
     for i in range(6):
         ang = (2 * math.pi * i / 6) + rng.uniform(-0.22, 0.22)
         x = cx + dist * math.cos(ang)
@@ -231,7 +277,7 @@ def _build_bg_panel(q: dict, size: tuple[int, int], prop_spots, assets: dict, ar
     if "hinh_nen" in assets:
         panel = dw.cover_fit(assets["hinh_nen"], (w, h)).convert("RGBA")
     else:
-        panel = scenery.build(scene, (w, h), seed=abs(hash(q.get("text", ""))) % 9999)
+        panel = scenery.build(scene, (w, h), seed=abs(hash(_q_seed_text(q))) % 9999)
 
     props = q.get("props", [])
     for i, (fx, fy, size_) in enumerate(prop_spots):
@@ -307,7 +353,7 @@ def artwork(
         hero_max = min(hero_max_cap, int(w * hero_max_ratio[0]), int(h * hero_max_ratio[1]))
 
         bob_mix = min(1.0, max(0.0, (t - KB_START) / 0.3))
-        phase = (abs(hash(q.get("text", ""))) % 100) / 100 * 2 * math.pi
+        phase = (abs(hash(_q_seed_text(q))) % 100) / 100 * 2 * math.pi
         bob = math.sin(2 * math.pi * t / BOB_PERIOD + phase) * hero_max * BOB_AMP_RATIO * bob_mix
 
         sprite = dw.contain_fit(hero_img, hero_max) if hero_img is not None else dw.emoji(hero_emoji, hero_max)

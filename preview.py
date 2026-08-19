@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from demo2kid import assets as assetlib
 from demo2kid import templates
-from demo2kid.templates.fill_blank import State
+from demo2kid.widgets import State
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out" / "preview"

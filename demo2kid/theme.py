@@ -42,6 +42,11 @@ class C:
     sun = (255, 214, 92)
     shadow = (150, 120, 90)
 
+    amber = (247, 181, 66)
+    amber_dark = (219, 150, 40)
+    teal = (58, 191, 179)
+    teal_dark = (38, 158, 148)
+
     # nền cho từng bối cảnh trong khung hình minh hoạ
     sky_top = (188, 231, 255)
     sky_bot = (232, 248, 255)
@@ -54,7 +59,11 @@ class C:
 
 
 #: Cặp màu (nền, viền đậm) cho từng ô lựa chọn, xoay vòng theo thứ tự.
-OPTION_COLORS = [(C.blue, C.blue_dark), (C.pink, C.pink_dark)]
+#: Không dùng xanh lá — màu đó dành riêng cho trạng thái "đúng" lúc lộ đáp án.
+OPTION_COLORS = [
+    (C.blue, C.blue_dark), (C.pink, C.pink_dark),
+    (C.amber, C.amber_dark), (C.teal, C.teal_dark),
+]
 
 
 @lru_cache(maxsize=128)

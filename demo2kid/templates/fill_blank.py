@@ -22,7 +22,7 @@ from .. import draw as dw
 from .. import theme
 from .. import widgets as w
 from ..theme import C, OPTION_COLORS
-from ..timeline import COUNTDOWN_TOTAL, T_OPTIONS, T_REVEAL
+from ..widgets import State, state_at
 
 #: vị trí tương đối (0..1 theo khung hình) của phụ kiện, tránh nhân vật ở giữa
 PROP_SPOTS = [(0.145, 0.200, 96), (0.855, 0.165, 84), (0.098, 0.545, 84), (0.905, 0.495, 88)]
@@ -106,30 +106,8 @@ def get_layout(size: str = "9:16") -> Layout:
         raise KeyError(f"Ti le khung khong ho tro: {size!r}. Dung: 9:16 hoac 16:9") from None
 
 
-@dataclass
-class State:
-    """Trạng thái hiển thị của một khung hình."""
-
-    show_art: float = 1.0       # 0..1 tỉ lệ hiện ra của hình + câu hỏi
-    show_options: float = 0.0   # 0..1 tỉ lệ hiện ra của hai ô lựa chọn
-    countdown: float | None = None  # giây còn lại, None = không hiện đồng hồ
-    countdown_total: float = 3.0
-    reveal: float = 0.0         # 0..1 tiến trình lộ đáp án
-    t: float = 0.0               # giây tính từ đầu câu — dùng cho hiệu ứng "sống" (thở, lia máy)
-
-
-def state_at(t: float) -> State:
-    """Trạng thái tại giây ``t`` tính từ đầu MỘT câu hỏi (0..QUESTION_DURATION).
-
-    Dùng khi dựng video thật (nhiều khung hình liên tục) — ``preview.py`` chỉ
-    cần 4 mốc tĩnh nên tự dựng ``State`` tay, không cần hàm này.
-    """
-    show_art = min(1.0, max(0.0, t / 0.35))
-    show_options = min(1.0, max(0.0, (t - T_OPTIONS) / 0.4))
-    remaining = max(0.0, T_REVEAL - t)
-    reveal = min(1.0, max(0.0, (t - T_REVEAL) / 0.5))
-    return State(show_art=show_art, show_options=show_options,
-                countdown=remaining, countdown_total=COUNTDOWN_TOTAL, reveal=reveal, t=t)
+# State/state_at giờ dùng chung ở widgets.py — import ở trên để
+# templates.fill_blank.State vẫn dùng được như trước (không đổi API).
 
 
 # ---------------------------------------------------------------- lời đọc

@@ -1,0 +1,54 @@
+{
+  "title": "Animal Quiz",
+  "template": "image_prompt",
+  "questions": [
+    {
+      "prompt": "What is this?",
+      "options": ["cat", "dog", "rabbit", "duck"],
+      "answer": "cat",
+      "emoji": "🐱",
+      "scene": "grass",
+      "props": ["🌸", "🦋", "⭐", "💚"]
+    },
+    {
+      "prompt": "What is this?",
+      "options": ["monkey", "elephant", "lion", "bird"],
+      "answer": "elephant",
+      "emoji": "🐘",
+      "scene": "sand",
+      "props": ["🌵", "🪨", "⭐", "🧡"]
+    },
+    {
+      "prompt": "What is this?",
+      "options": ["duck", "frog", "fish", "bird"],
+      "answer": "duck",
+      "emoji": "🦆",
+      "scene": "water",
+      "props": ["🫧", "🐚", "⭐", "💙"]
+    },
+    {
+      "prompt": "What is this?",
+      "options": ["dog", "lion", "cat", "monkey"],
+      "answer": "lion",
+      "emoji": "🦁",
+      "scene": "sand",
+      "props": ["🌵", "🪨", "⭐", "🧡"]
+    },
+    {
+      "prompt": "What is this?",
+      "options": ["rabbit", "duck", "elephant", "frog"],
+      "answer": "rabbit",
+      "emoji": "🐰",
+      "scene": "grass",
+      "props": ["🌸", "🦋", "⭐", "💚"]
+    },
+    {
+      "prompt": "What is this?",
+      "options": ["cat", "monkey", "fish", "bird"],
+      "answer": "bird",
+      "emoji": "🐦",
+      "scene": "sky",
+      "props": ["☁️", "☀️", "⭐", "💙"]
+    }
+  ]
+}
