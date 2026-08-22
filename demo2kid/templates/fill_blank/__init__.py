@@ -17,12 +17,12 @@ from dataclasses import dataclass, field
 
 from PIL import Image, ImageDraw
 
-from .. import assets as assetlib
-from .. import draw as dw
-from .. import theme
-from .. import widgets as w
-from ..theme import C, OPTION_COLORS
-from ..widgets import State, state_at
+from ... import assets as assetlib
+from ... import draw as dw
+from ... import theme
+from ... import widgets as w
+from ...theme import C, OPTION_COLORS
+from ...widgets import State, state_at
 
 #: vị trí tương đối (0..1 theo khung hình) của phụ kiện, tránh nhân vật ở giữa
 PROP_SPOTS = [(0.145, 0.200, 96), (0.855, 0.165, 84), (0.098, 0.545, 84), (0.905, 0.495, 88)]

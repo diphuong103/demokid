@@ -17,12 +17,12 @@ from dataclasses import dataclass, field
 
 from PIL import Image, ImageDraw
 
-from .. import assets as assetlib
-from .. import draw as dw
-from .. import theme
-from .. import widgets as w
-from ..theme import C, OPTION_COLORS
-from ..widgets import State, state_at
+from ... import assets as assetlib
+from ... import draw as dw
+from ... import theme
+from ... import widgets as w
+from ...theme import C, OPTION_COLORS
+from ...widgets import State, state_at
 
 DEFAULT_PROMPT = "What is this?"
 
