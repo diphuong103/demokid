@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Chọn template — Demo2Kid Studio{% endblock %}
+{% block body %}
+<div class="page">
+
+  <h1 style="margin:0 0 4px">Chọn kiểu video</h1>
+  <p style="color:var(--ink-soft); margin:0 0 6px; font-size:14.5px;">
+    Mỗi kiểu là một bố cục dựng sẵn. Chọn xong bạn đặt tên bộ đề rồi vào màn chỉnh sửa chính.
+  </p>
+
+  <div class="tpl-grid">
+    {% for name, meta in templates.items() %}
+    <div class="tpl-card">
+      <div class="tpl-thumb">
+        <img src="{{ url_for('template_thumb', name=name) }}" alt="{{ meta.label }}">
+      </div>
+      <div class="tpl-body">
+        <h3>{{ meta.emoji }} {{ meta.label }}</h3>
+        <p>{{ meta.desc }}</p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="toggleForm('{{ name }}')">Chọn kiểu này</button>
+        <form class="tpl-newform" id="form-{{ name }}" method="post" action="{{ url_for('new_deck') }}">
+          <input type="hidden" name="template" value="{{ name }}">
+          <input type="text" name="title" placeholder="Tên bộ đề, vd: Con vật quanh nhà" required
+                 oninput="document.getElementById('slug-{{ name }}').placeholder = suggestSlug(this.value)">
+          <input type="text" name="slug" id="slug-{{ name }}" placeholder="ten-file-tuy-chon">
+          <button type="submit" class="btn btn-green btn-sm">Tạo &amp; mở màn chỉnh sửa</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 style="margin:34px 0 4px">Bộ đề đã có</h2>
+  <div class="deck-list">
+    {% for d in decks %}
+    <div class="deck-row">
+      <span class="icon">{{ templates[d.template].emoji }}</span>
+      <div class="info">
+        <div class="name">{{ d.title }}</div>
+        <div class="meta">{{ templates[d.template].label }} · {{ d.n }} câu · {{ d.duration }} · {{ d.slug }}.json</div>
+      </div>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('editor', deck=d.slug) }}">Mở</a>
+      <button class="btn btn-danger btn-sm" onclick="deleteDeck('{{ d.slug }}', this)">Xoá</button>
+    </div>
+    {% else %}
+    <p class="empty-note">Chưa có bộ đề nào — chọn một kiểu ở trên để bắt đầu.</p>
+    {% endfor %}
+  </div>
+
+</div>
+
+<script>
+function toggleForm(name) {
+  document.querySelectorAll('.tpl-newform').forEach(f => { if (f.id !== 'form-' + name) f.classList.remove('open'); });
+  document.getElementById('form-' + name).classList.toggle('open');
+}
+function suggestSlug(title) {
+  return title.toLowerCase().trim()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'bo-de';
+}
+async function deleteDeck(slug, btn) {
+  if (!confirm('Xoá bộ đề "' + slug + '"? Không thể hoàn tác.')) return;
+  btn.disabled = true;
+  const res = await fetch('/api/delete_deck', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({slug})
+  });
+  if (res.ok) btn.closest('.deck-row').remove();
+}
+</script>
+{% endblock %}

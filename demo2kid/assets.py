@@ -93,6 +93,14 @@ def load(deck_path: str | Path | None, index: int, question: dict) -> dict[str, 
     return found
 
 
+def slot_file(deck_path: str | Path | None, index: int, question: dict, slot: str) -> Path | None:
+    """File thật (nếu có) của MỘT khe cụ thể — dùng cho giao diện hiển thị trạng thái từng ô."""
+    folder = question_dir(deck_path, index, question)
+    if not folder or not folder.is_dir() or slot not in SLOT_FILES:
+        return None
+    return _find(folder, SLOT_FILES[slot])
+
+
 def scaffold(deck_path: str | Path, question_count: int) -> Path:
     """Tạo sẵn các thư mục cau-1..cau-N rỗng cho một bộ đề, kèm README hướng dẫn."""
     stem = Path(deck_path).stem

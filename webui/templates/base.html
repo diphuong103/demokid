@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Demo2Kid Studio{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="{{ url_for('picker') }}"><span class="dot"></span> Demo2Kid Studio</a>
+  <span class="sub">{% block topbar_sub %}Tạo video trắc nghiệm tiếng Anh cho trẻ em{% endblock %}</span>
+</div>
+{% block body %}{% endblock %}
+</body>
+</html>
