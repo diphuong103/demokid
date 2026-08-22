@@ -18,7 +18,7 @@ from . import draw as dw
 from . import scenery
 from . import theme
 from .theme import C
-from .timeline import COUNTDOWN_TOTAL, QUESTION_DURATION, T_OPTIONS, T_REVEAL
+from .timeline import COUNTDOWN_TOTAL, QUESTION_DURATION, T_COUNTDOWN_START, T_OPTIONS, T_REVEAL
 
 
 def _q_seed_text(q: dict) -> str:
@@ -54,10 +54,14 @@ def state_at(t: float) -> State:
     """
     show_art = min(1.0, max(0.0, t / 0.35))
     show_options = min(1.0, max(0.0, (t - T_OPTIONS) / 0.4))
-    remaining = max(0.0, T_REVEAL - t)
+    # countdown chỉ có giá trị (khác None) từ đúng lúc bắt đầu đếm — trước đó
+    # để None, không phải 0 hay số dương, vì render() coi "countdown is not
+    # None" là tín hiệu để vẽ vòng tròn. Từng để luôn có giá trị ở đây khiến
+    # đồng hồ hiện sai số (5, 4...) ngay từ lúc câu hỏi vừa bật lên.
+    countdown = max(0.0, T_REVEAL - t) if t >= T_COUNTDOWN_START else None
     reveal = min(1.0, max(0.0, (t - T_REVEAL) / 0.5))
     return State(show_art=show_art, show_options=show_options,
-                countdown=remaining, countdown_total=COUNTDOWN_TOTAL, reveal=reveal, t=t)
+                countdown=countdown, countdown_total=COUNTDOWN_TOTAL, reveal=reveal, t=t)
 
 # ---------------------------------------------------------------- easing
 def ease_out(t: float) -> float:
