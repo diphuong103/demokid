@@ -1,0 +1,1286 @@
+{
+  "title": "Animal Facts — Can or Can't?",
+  "template": "fill_blank",
+  "questions": [
+    {
+      "text": "A monkey ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐒",
+      "scene": "grass",
+      "props": [
+        "💚",
+        "🍀",
+        "🌼",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A cat ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐱",
+      "scene": "sky",
+      "props": [
+        "☀️",
+        "💙",
+        "🌈",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A bird ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐦",
+      "scene": "sky",
+      "props": [
+        "✨",
+        "⭐",
+        "🌈",
+        "💙"
+      ]
+    },
+    {
+      "text": "A kangaroo ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦘",
+      "scene": "water",
+      "props": [
+        "⭐",
+        "🫧",
+        "🐚",
+        "💙"
+      ]
+    },
+    {
+      "text": "A bee ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐝",
+      "scene": "sky",
+      "props": [
+        "⭐",
+        "💙",
+        "☁️",
+        "🌈"
+      ]
+    },
+    {
+      "text": "A bear ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐻",
+      "scene": "sky",
+      "props": [
+        "💙",
+        "🌈",
+        "☀️",
+        "✨"
+      ]
+    },
+    {
+      "text": "A monkey ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐒",
+      "scene": "water",
+      "props": [
+        "💙",
+        "🐚",
+        "🫧",
+        "⭐"
+      ]
+    },
+    {
+      "text": "An owl ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦉",
+      "scene": "water",
+      "props": [
+        "💦",
+        "⭐",
+        "🌊",
+        "💙"
+      ]
+    },
+    {
+      "text": "A butterfly ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦋",
+      "scene": "grass",
+      "props": [
+        "🍀",
+        "🦋",
+        "⭐",
+        "🌼"
+      ]
+    },
+    {
+      "text": "A monkey ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐒",
+      "scene": "sky",
+      "props": [
+        "🌈",
+        "☀️",
+        "⭐",
+        "💙"
+      ]
+    },
+    {
+      "text": "A shark ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦈",
+      "scene": "water",
+      "props": [
+        "🫧",
+        "⭐",
+        "💦",
+        "🐚"
+      ]
+    },
+    {
+      "text": "A turtle ___ run.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐢",
+      "scene": "grass",
+      "props": [
+        "🍀",
+        "🦋",
+        "🌼",
+        "🌸"
+      ]
+    },
+    {
+      "text": "A shark ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦈",
+      "scene": "sky",
+      "props": [
+        "🌈",
+        "💙",
+        "⭐",
+        "☁️"
+      ]
+    },
+    {
+      "text": "A dog ___ run.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐶",
+      "scene": "grass",
+      "props": [
+        "🌸",
+        "🦋",
+        "🍀",
+        "🌼"
+      ]
+    },
+    {
+      "text": "A spider ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🕷️",
+      "scene": "grass",
+      "props": [
+        "💚",
+        "⭐",
+        "🌼",
+        "🍀"
+      ]
+    },
+    {
+      "text": "A dog ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐶",
+      "scene": "water",
+      "props": [
+        "💦",
+        "💙",
+        "⭐",
+        "🌊"
+      ]
+    },
+    {
+      "text": "A horse ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐴",
+      "scene": "grass",
+      "props": [
+        "🦋",
+        "🌸",
+        "⭐",
+        "💚"
+      ]
+    },
+    {
+      "text": "A cat ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐱",
+      "scene": "water",
+      "props": [
+        "🌊",
+        "⭐",
+        "🐚",
+        "💙"
+      ]
+    },
+    {
+      "text": "A spider ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🕷️",
+      "scene": "grass",
+      "props": [
+        "⭐",
+        "🌸",
+        "🦋",
+        "🌼"
+      ]
+    },
+    {
+      "text": "A bee ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐝",
+      "scene": "water",
+      "props": [
+        "💦",
+        "🌊",
+        "🫧",
+        "💙"
+      ]
+    },
+    {
+      "text": "A butterfly ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦋",
+      "scene": "water",
+      "props": [
+        "💦",
+        "🫧",
+        "💙",
+        "🐚"
+      ]
+    },
+    {
+      "text": "An elephant ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐘",
+      "scene": "sky",
+      "props": [
+        "☁️",
+        "☀️",
+        "✨",
+        "💙"
+      ]
+    },
+    {
+      "text": "A frog ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐸",
+      "scene": "grass",
+      "props": [
+        "💚",
+        "🌼",
+        "⭐",
+        "🦋"
+      ]
+    },
+    {
+      "text": "A bird ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐦",
+      "scene": "water",
+      "props": [
+        "💙",
+        "🌊",
+        "🐚",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A kangaroo ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦘",
+      "scene": "grass",
+      "props": [
+        "💚",
+        "🌼",
+        "🍀",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A turtle ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐢",
+      "scene": "sky",
+      "props": [
+        "✨",
+        "💙",
+        "☁️",
+        "🌈"
+      ]
+    },
+    {
+      "text": "A bird ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐦",
+      "scene": "grass",
+      "props": [
+        "🦋",
+        "💚",
+        "🍀",
+        "🌸"
+      ]
+    },
+    {
+      "text": "A dog ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐶",
+      "scene": "sky",
+      "props": [
+        "☁️",
+        "🌈",
+        "⭐",
+        "✨"
+      ]
+    },
+    {
+      "text": "A snake ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐍",
+      "scene": "sky",
+      "props": [
+        "☀️",
+        "⭐",
+        "💙",
+        "✨"
+      ]
+    },
+    {
+      "text": "A horse ___ run.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐴",
+      "scene": "grass",
+      "props": [
+        "🌸",
+        "⭐",
+        "💚",
+        "🌼"
+      ]
+    },
+    {
+      "text": "A bear ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐻",
+      "scene": "grass",
+      "props": [
+        "🌼",
+        "🌸",
+        "💚",
+        "🍀"
+      ]
+    },
+    {
+      "text": "A horse ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐴",
+      "scene": "sky",
+      "props": [
+        "⭐",
+        "💙",
+        "☁️",
+        "☀️"
+      ]
+    },
+    {
+      "text": "A snake ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐍",
+      "scene": "grass",
+      "props": [
+        "🍀",
+        "🌸",
+        "🌼",
+        "💚"
+      ]
+    },
+    {
+      "text": "An elephant ___ run.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐘",
+      "scene": "grass",
+      "props": [
+        "🍀",
+        "🦋",
+        "🌼",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A frog ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐸",
+      "scene": "grass",
+      "props": [
+        "🦋",
+        "🌼",
+        "⭐",
+        "💚"
+      ]
+    },
+    {
+      "text": "A fish ___ walk.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐟",
+      "scene": "sand",
+      "props": [
+        "🪨",
+        "🧡",
+        "☀️",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A snake ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐍",
+      "scene": "water",
+      "props": [
+        "🫧",
+        "⭐",
+        "🐚",
+        "🌊"
+      ]
+    },
+    {
+      "text": "A fish ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐟",
+      "scene": "grass",
+      "props": [
+        "🍀",
+        "💚",
+        "🌼",
+        "🌸"
+      ]
+    },
+    {
+      "text": "A shark ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦈",
+      "scene": "grass",
+      "props": [
+        "🌼",
+        "⭐",
+        "🍀",
+        "💚"
+      ]
+    },
+    {
+      "text": "A rabbit ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐰",
+      "scene": "water",
+      "props": [
+        "🐚",
+        "⭐",
+        "💙",
+        "🌊"
+      ]
+    },
+    {
+      "text": "A monkey ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐒",
+      "scene": "grass",
+      "props": [
+        "🦋",
+        "🌸",
+        "⭐",
+        "🍀"
+      ]
+    },
+    {
+      "text": "A kangaroo ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦘",
+      "scene": "grass",
+      "props": [
+        "⭐",
+        "💚",
+        "🌸",
+        "🌼"
+      ]
+    },
+    {
+      "text": "An elephant ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐘",
+      "scene": "grass",
+      "props": [
+        "🌼",
+        "⭐",
+        "🍀",
+        "💚"
+      ]
+    },
+    {
+      "text": "An owl ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦉",
+      "scene": "sky",
+      "props": [
+        "☁️",
+        "⭐",
+        "☀️",
+        "🌈"
+      ]
+    },
+    {
+      "text": "A rabbit ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐰",
+      "scene": "grass",
+      "props": [
+        "💚",
+        "🦋",
+        "⭐",
+        "🌸"
+      ]
+    },
+    {
+      "text": "A butterfly ___ run.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦋",
+      "scene": "grass",
+      "props": [
+        "🌼",
+        "🦋",
+        "⭐",
+        "🍀"
+      ]
+    },
+    {
+      "text": "A fish ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐟",
+      "scene": "sky",
+      "props": [
+        "⭐",
+        "☀️",
+        "☁️",
+        "✨"
+      ]
+    },
+    {
+      "text": "A bee ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐝",
+      "scene": "grass",
+      "props": [
+        "🌸",
+        "🌼",
+        "🦋",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A dog ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐶",
+      "scene": "grass",
+      "props": [
+        "💚",
+        "⭐",
+        "🦋",
+        "🌸"
+      ]
+    },
+    {
+      "text": "A rabbit ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐰",
+      "scene": "sky",
+      "props": [
+        "✨",
+        "☀️",
+        "🌈",
+        "💙"
+      ]
+    },
+    {
+      "text": "A spider ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🕷️",
+      "scene": "water",
+      "props": [
+        "🐚",
+        "🌊",
+        "⭐",
+        "🫧"
+      ]
+    },
+    {
+      "text": "A bird ___ walk.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐦",
+      "scene": "sand",
+      "props": [
+        "🧡",
+        "☀️",
+        "⭐",
+        "🐚"
+      ]
+    },
+    {
+      "text": "A shark ___ walk.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦈",
+      "scene": "sand",
+      "props": [
+        "⭐",
+        "🪨",
+        "🧡",
+        "🐚"
+      ]
+    },
+    {
+      "text": "A horse ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐴",
+      "scene": "water",
+      "props": [
+        "🌊",
+        "⭐",
+        "🫧",
+        "🐚"
+      ]
+    },
+    {
+      "text": "A cat ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐱",
+      "scene": "grass",
+      "props": [
+        "⭐",
+        "💚",
+        "🦋",
+        "🌼"
+      ]
+    },
+    {
+      "text": "A bear ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐻",
+      "scene": "grass",
+      "props": [
+        "🦋",
+        "🍀",
+        "🌸",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A turtle ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐢",
+      "scene": "water",
+      "props": [
+        "🫧",
+        "💦",
+        "🐚",
+        "🌊"
+      ]
+    },
+    {
+      "text": "A frog ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐸",
+      "scene": "sky",
+      "props": [
+        "☁️",
+        "🌈",
+        "💙",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A kangaroo ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦘",
+      "scene": "sky",
+      "props": [
+        "🌈",
+        "☁️",
+        "⭐",
+        "✨"
+      ]
+    },
+    {
+      "text": "A frog ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐸",
+      "scene": "water",
+      "props": [
+        "💦",
+        "⭐",
+        "🌊",
+        "🫧"
+      ]
+    },
+    {
+      "text": "A spider ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🕷️",
+      "scene": "sky",
+      "props": [
+        "☁️",
+        "💙",
+        "⭐",
+        "🌈"
+      ]
+    },
+    {
+      "text": "An owl ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦉",
+      "scene": "grass",
+      "props": [
+        "🦋",
+        "🍀",
+        "⭐",
+        "🌼"
+      ]
+    },
+    {
+      "text": "A penguin ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐧",
+      "scene": "sky",
+      "props": [
+        "💙",
+        "☀️",
+        "✨",
+        "🌈"
+      ]
+    },
+    {
+      "text": "An elephant ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐘",
+      "scene": "water",
+      "props": [
+        "🫧",
+        "⭐",
+        "💙",
+        "🌊"
+      ]
+    },
+    {
+      "text": "A duck ___ walk.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦆",
+      "scene": "sand",
+      "props": [
+        "🪨",
+        "⭐",
+        "☀️",
+        "🌵"
+      ]
+    },
+    {
+      "text": "A bear ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐻",
+      "scene": "water",
+      "props": [
+        "💦",
+        "🐚",
+        "🌊",
+        "💙"
+      ]
+    },
+    {
+      "text": "A duck ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦆",
+      "scene": "sky",
+      "props": [
+        "☁️",
+        "⭐",
+        "☀️",
+        "🌈"
+      ]
+    },
+    {
+      "text": "A snake ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐍",
+      "scene": "grass",
+      "props": [
+        "⭐",
+        "🌸",
+        "💚",
+        "🍀"
+      ]
+    },
+    {
+      "text": "A penguin ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐧",
+      "scene": "grass",
+      "props": [
+        "⭐",
+        "💚",
+        "🦋",
+        "🌸"
+      ]
+    },
+    {
+      "text": "A turtle ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐢",
+      "scene": "grass",
+      "props": [
+        "🦋",
+        "🍀",
+        "💚",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A cat ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐱",
+      "scene": "grass",
+      "props": [
+        "🍀",
+        "🦋",
+        "⭐",
+        "🌸"
+      ]
+    },
+    {
+      "text": "A duck ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦆",
+      "scene": "water",
+      "props": [
+        "💦",
+        "🫧",
+        "🌊",
+        "⭐"
+      ]
+    },
+    {
+      "text": "A bee ___ jump.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🐝",
+      "scene": "grass",
+      "props": [
+        "🍀",
+        "⭐",
+        "🌸",
+        "💚"
+      ]
+    },
+    {
+      "text": "A butterfly ___ fly.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🦋",
+      "scene": "sky",
+      "props": [
+        "✨",
+        "⭐",
+        "☀️",
+        "🌈"
+      ]
+    },
+    {
+      "text": "A rabbit ___ run.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐰",
+      "scene": "grass",
+      "props": [
+        "🌼",
+        "🍀",
+        "🦋",
+        "💚"
+      ]
+    },
+    {
+      "text": "A penguin ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐧",
+      "scene": "water",
+      "props": [
+        "⭐",
+        "🌊",
+        "🐚",
+        "💦"
+      ]
+    },
+    {
+      "text": "An owl ___ run.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦉",
+      "scene": "grass",
+      "props": [
+        "🌼",
+        "⭐",
+        "💚",
+        "🍀"
+      ]
+    },
+    {
+      "text": "A duck ___ climb.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can't",
+      "emoji": "🦆",
+      "scene": "grass",
+      "props": [
+        "🦋",
+        "⭐",
+        "🍀",
+        "🌼"
+      ]
+    },
+    {
+      "text": "A fish ___ swim.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐟",
+      "scene": "water",
+      "props": [
+        "💦",
+        "💙",
+        "🫧",
+        "🌊"
+      ]
+    },
+    {
+      "text": "A penguin ___ walk.",
+      "options": [
+        "can",
+        "can't"
+      ],
+      "answer": "can",
+      "emoji": "🐧",
+      "scene": "sand",
+      "props": [
+        "☀️",
+        "🪨",
+        "🐚",
+        "🌵"
+      ]
+    }
+  ]
+}

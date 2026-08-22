@@ -133,18 +133,45 @@ def ribbon(base: Image.Image, box, text: str) -> None:
     dw.text(base, ((x0 + x1) // 2, mid - 4), text, fnt, (255, 255, 255))
 
 
-def progress_dots(base: Image.Image, index: int, total: int, cx: int, y: int) -> None:
+def progress_dots(base: Image.Image, index: int, total: int, cx: int, y: int, max_width: int = 560) -> None:
+    """Chấm tròn từng câu — tự chuyển sang thanh tiến độ khi quá nhiều câu.
+
+    Ở khoảng cách 38px/chấm, quá ~15 câu là tràn khỏi ``max_width`` (dựng cho
+    bộ đề chục câu như demo, không tính trước cho bộ đề chục-câu-mươi như
+    "Animal Facts" 80 câu). Vượt ngưỡng thì hiện "N / Tổng" + thanh lấp đầy
+    thay vì hàng chấm dày đặc trông như một vệt lỗi.
+    """
     gap, r = 38, 13
     span = (total - 1) * gap
-    x = cx - span // 2
-    for i in range(total):
-        px = x + i * gap
-        if i == index:
-            dw.circle(base, (px, y), r + 3, C.banner)
-        elif i < index:
-            dw.circle(base, (px, y), r - 2, C.banner)
-        else:
-            dw.circle(base, (px, y), r - 3, (226, 219, 240))
+    if total <= 1 or span <= max_width:
+        x = cx - span // 2
+        for i in range(total):
+            px = x + i * gap
+            if i == index:
+                dw.circle(base, (px, y), r + 3, C.banner)
+            elif i < index:
+                dw.circle(base, (px, y), r - 2, C.banner)
+            else:
+                dw.circle(base, (px, y), r - 3, (226, 219, 240))
+        return
+
+    label = f"{index + 1} / {total}"
+    fnt = theme.body_font(24, 700)
+    lw, lh = dw.measure(label, fnt)
+    bar_h = 14
+    gap_lh = 8
+    bar_w = max_width
+    top = y - (lh + gap_lh + bar_h) // 2
+    dw.text(base, (cx, top + lh // 2), label, fnt, C.ink_soft)
+
+    bar_top = top + lh + gap_lh
+    track = (cx - bar_w // 2, bar_top, cx + bar_w // 2, bar_top + bar_h)
+    d = ImageDraw.Draw(base)
+    d.rounded_rectangle(track, radius=bar_h // 2, fill=(226, 219, 240))
+    frac = (index + 1) / total
+    fill_w = max(bar_h, int(bar_w * frac))
+    fill_box = (track[0], track[1], track[0] + fill_w, track[3])
+    d.rounded_rectangle(fill_box, radius=bar_h // 2, fill=C.banner)
 
 
 def option_button(base: Image.Image, box, label: str, colours, state: str, scale: float) -> None:
