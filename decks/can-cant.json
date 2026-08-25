@@ -4,51 +4,99 @@
   "questions": [
     {
       "text": "A rabbit ___ fly.",
-      "options": ["can", "can't"],
+      "options": [
+        "can",
+        "can't"
+      ],
       "answer": "can't",
       "emoji": "🐰",
       "scene": "sky",
-      "props": ["☁️", "⭐", "🌈", "💛"]
+      "props": [
+        "☁️",
+        "⭐",
+        "🌈",
+        "💛"
+      ]
     },
     {
       "text": "A fish ___ swim.",
-      "options": ["can", "can't"],
+      "options": [
+        "can",
+        "can't"
+      ],
       "answer": "can",
-      "emoji": "🐟",
+      "emoji": "",
       "scene": "water",
-      "props": ["🫧", "🐚", "⭐", "💙"]
+      "props": [
+        "🫧",
+        "🐚",
+        "⭐",
+        "💙"
+      ]
     },
     {
       "text": "A bird ___ swim.",
-      "options": ["can", "can't"],
+      "options": [
+        "can",
+        "can't"
+      ],
       "answer": "can't",
       "emoji": "🐤",
       "scene": "water",
-      "props": ["💦", "☁️", "⭐", "💗"]
+      "props": [
+        "💦",
+        "☁️",
+        "⭐",
+        "💗"
+      ]
     },
     {
       "text": "A rabbit ___ jump.",
-      "options": ["can", "can't"],
+      "options": [
+        "can",
+        "can't"
+      ],
       "answer": "can",
       "emoji": "🐇",
       "scene": "grass",
-      "props": ["🌸", "🦋", "⭐", "💚"]
+      "props": [
+        "🌸",
+        "🦋",
+        "⭐",
+        "💚"
+      ]
     },
     {
       "text": "A bird ___ fly.",
-      "options": ["can", "can't"],
+      "options": [
+        "can",
+        "can't"
+      ],
       "answer": "can",
       "emoji": "🐦",
       "scene": "sky",
-      "props": ["☁️", "☀️", "⭐", "💙"]
+      "props": [
+        "☁️",
+        "☀️",
+        "⭐",
+        "💙"
+      ]
     },
     {
       "text": "A fish ___ walk.",
-      "options": ["can", "can't"],
+      "options": [
+        "can",
+        "can't"
+      ],
       "answer": "can't",
       "emoji": "🐠",
       "scene": "sand",
-      "props": ["🌵", "🪨", "⭐", "🧡"]
+      "props": [
+        "🌵",
+        "🪨",
+        "⭐",
+        "🧡"
+      ]
     }
   ]
 }
